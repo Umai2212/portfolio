@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Full-Stack Digital Marketing - Elite IIT Coaching | Umair Abdullah</title>
+    <meta name="description" content="SEO, Google Ads, Meta Ads and Google Business Profile for a 4-branch coaching institute — 65 demo or visit bookings in a month, Google cost per conversion down 65% in a month, and 7x organic leads.">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-orange: #FF5C35;
+            --dark-bg: #0A0A0A;
+            --card-bg: #1a1a1a;
+            --text-main: #e0e0e0;
+            --text-secondary: #888;
+            --border: #2a2a2a;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Inter', sans-serif; background: var(--dark-bg); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        .navbar { display: flex; justify-content: space-between; align-items: center; padding: 20px 10%; background: rgba(10,10,10,0.95); backdrop-filter: blur(10px); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 1000; }
+        .logo { background: var(--primary-orange); color: white; width: 40px; height: 40px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: 900; transition: all 0.3s; text-decoration: none; }
+        .logo:hover { transform: rotate(360deg); }
+        .back-link { text-decoration: none; color: var(--text-main); font-size: 0.9rem; transition: color 0.3s; }
+        .back-link:hover { color: var(--primary-orange); }
+        .case-hero { padding: 80px 10% 60px; border-bottom: 1px solid var(--border); }
+        .breadcrumb { font-size: 0.85rem; color: var(--text-secondary); margin-bottom: 20px; }
+        .breadcrumb a { color: var(--primary-orange); text-decoration: none; }
+        .case-hero h1 { font-size: 3.2rem; margin-bottom: 20px; line-height: 1.2; }
+        .case-meta { display: flex; gap: 40px; margin-top: 30px; flex-wrap: wrap; }
+        .meta-item { display: flex; flex-direction: column; }
+        .meta-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; }
+        .meta-value { font-size: 1rem; font-weight: 600; color: var(--primary-orange); }
+        .section { padding: 60px 10%; }
+        .section h2 { font-size: 2.2rem; margin-bottom: 30px; position: relative; display: inline-block; }
+        .section h2::after { content: ''; position: absolute; bottom: -10px; left: 0; width: 50px; height: 3px; background: var(--primary-orange); }
+        .section h3 { font-size: 1.3rem; margin: 30px 0 15px; color: var(--text-main); }
+        .section p { color: var(--text-secondary); line-height: 1.8; margin-bottom: 18px; font-size: 1rem; }
+        .section ul { list-style: none; padding: 0; margin: 15px 0; }
+        .section li { color: var(--text-secondary); padding-left: 22px; position: relative; margin-bottom: 10px; line-height: 1.7; }
+        .section li:before { content: "▸"; color: var(--primary-orange); position: absolute; left: 0; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px; margin: 35px 0; }
+        .stat-box { background: var(--card-bg); padding: 25px; border-radius: 10px; border: 1px solid var(--border); text-align: center; transition: all 0.3s; }
+        .stat-box:hover { border-color: var(--primary-orange); transform: translateY(-4px); }
+        .stat-number { font-size: 2.2rem; font-weight: 900; color: var(--primary-orange); margin-bottom: 8px; }
+        .stat-label { color: var(--text-secondary); font-size: 0.82rem; line-height: 1.4; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; margin: 30px 0; }
+        table { width: 100%; border-collapse: collapse; margin: 25px 0; background: var(--card-bg); border-radius: 8px; overflow: hidden; }
+        th, td { padding: 13px 15px; text-align: left; border-bottom: 1px solid var(--border); }
+        th { background: rgba(255,92,53,0.1); color: var(--primary-orange); font-weight: 600; font-size: 0.85rem; }
+        td { color: var(--text-secondary); font-size: 0.9rem; }
+        tr:last-child td { border-bottom: none; }
+        .gallery-section { background: var(--card-bg); padding: 60px 10%; margin: 60px 0; }
+        .learnings-box { background: var(--card-bg); padding: 35px; border-radius: 10px; border-left: 4px solid var(--primary-orange); margin: 30px 0; }
+        .learnings-box h3 { color: var(--primary-orange); margin-bottom: 18px; font-size: 1.2rem; }
+        .callout-box { background: rgba(255,92,53,0.06); border: 1px solid rgba(255,92,53,0.2); border-radius: 10px; padding: 25px 30px; margin: 25px 0; }
+        .callout-box p { margin-bottom: 0; }
+        .deep-dive-box { background: var(--card-bg); border: 1px solid var(--border); border-radius: 10px; padding: 30px; margin: 20px 0; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 15px; }
+        .deep-dive-box h4 { color: #FFF; font-size: 1.1rem; margin-bottom: 6px; }
+        .deep-dive-box p { color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 0; }
+        .deep-dive-link { color: var(--primary-orange); text-decoration: none; font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
+        .deep-dive-link:hover { text-decoration: underline; }
+        .project-nav { display: flex; justify-content: space-between; padding: 50px 10%; border-top: 1px solid var(--border); gap: 40px; }
+        .nav-project { flex: 1; text-decoration: none; color: var(--text-main); transition: all 0.3s; }
+        .nav-project:hover { color: var(--primary-orange); }
+        .nav-label { font-size: 0.75rem; color: var(--text-secondary); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 8px; }
+        .nav-title { font-size: 1.2rem; font-weight: 600; }
+        .nav-next { text-align: right; }
+        footer { text-align: center; padding: 35px 10%; border-top: 1px solid var(--border); color: var(--text-secondary); }
+
+        /* --- Stat Cards: small landscape when collapsed --- */
+        .stat-cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; margin-top: 35px; }
+        .stat-card { background: linear-gradient(145deg, var(--accent, var(--primary-orange)) 0%, #0A0A0A 115%); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 22px 24px; cursor: pointer; transition: transform 0.25s, box-shadow 0.25s; position: relative; box-shadow: 0 4px 18px rgba(0,0,0,0.35); }
+        .stat-card:hover { transform: translateY(-5px); box-shadow: 0 12px 34px rgba(0,0,0,0.45); }
+        .stat-card-header { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+        .stat-card-icon { font-size: 1.4rem; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.4)); }
+        .stat-card-title { font-size: 0.9rem; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 0.5px; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+        .stat-card-tag { display: inline-block; margin-bottom: 10px; font-size: 0.6rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; background: rgba(0,0,0,0.55); color: #FFD37A; padding: 4px 9px; border-radius: 20px; border: 1px solid rgba(255,255,255,0.2); }
+
+        .ba-row { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+        .ba-panel { flex: 1; background: rgba(0,0,0,0.28); border: 1px solid rgba(255,255,255,0.12); border-radius: 10px; padding: 10px; text-align: center; }
+        .ba-panel.before { opacity: 0.8; }
+        .ba-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.5px; color: rgba(255,255,255,0.7); margin-bottom: 5px; }
+        .ba-value { font-size: 1.15rem; font-weight: 900; color: #fff; }
+        .ba-sub { font-size: 0.65rem; color: rgba(255,255,255,0.65); margin-top: 3px; }
+        .ba-change { font-size: 0.8rem; font-weight: 900; color: #fff; text-align: center; min-width: 58px; line-height: 1.2; text-shadow: 0 1px 3px rgba(0,0,0,0.4); }
+        .ba-change small { display: block; font-size: 0.52rem; color: rgba(255,255,255,0.75); font-weight: 600; text-transform: uppercase; margin-top: 2px; }
+
+        .stat-card-single-hero { text-align: center; margin-bottom: 12px; }
+        .stat-card-single-hero .val { font-size: 1.5rem; font-weight: 900; color: #fff; line-height: 1.15; text-shadow: 0 1px 4px rgba(0,0,0,0.4); }
+        .stat-card-single-hero .lbl { font-size: 0.72rem; color: rgba(255,255,255,0.75); margin-top: 5px; }
+
+        .stat-card-sub { display: flex; flex-direction: column; gap: 5px; }
+        .stat-card-sub span { font-size: 0.72rem; color: rgba(255,255,255,0.8); }
+        .stat-card-sub b { color: #fff; font-weight: 700; }
+
+        .stat-card-honesty { display: none; background: rgba(0,0,0,0.32); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; padding: 14px 16px; margin-top: 18px; }
+        .stat-card-honesty p { font-size: 0.78rem; color: rgba(255,255,255,0.85); line-height: 1.6; margin: 0; }
+
+        .stat-card-footnote { display: none; font-size: 0.74rem; color: rgba(255,255,255,0.55); margin-top: 18px; font-style: italic; }
+
+        /* --- Expanded: fills most of the screen --- */
+        .stat-card.enlarged { cursor: default; width: 100%; padding: 40px 48px; }
+        .stat-card.enlarged .stat-card-header { gap: 16px; margin-bottom: 22px; }
+        .stat-card.enlarged .stat-card-icon { font-size: 2.2rem; }
+        .stat-card.enlarged .stat-card-title { font-size: 1.5rem; }
+        .stat-card.enlarged .ba-row { gap: 18px; margin-bottom: 22px; }
+        .stat-card.enlarged .ba-panel { padding: 20px; }
+        .stat-card.enlarged .ba-label { font-size: 0.8rem; }
+        .stat-card.enlarged .ba-value { font-size: 2.2rem; }
+        .stat-card.enlarged .ba-sub { font-size: 0.85rem; }
+        .stat-card.enlarged .ba-change { font-size: 1.4rem; min-width: 90px; }
+        .stat-card.enlarged .ba-change small { font-size: 0.7rem; }
+        .stat-card.enlarged .stat-card-single-hero { margin-bottom: 20px; }
+        .stat-card.enlarged .stat-card-single-hero .val { font-size: 3.4rem; }
+        .stat-card.enlarged .stat-card-single-hero .lbl { font-size: 1rem; }
+        .stat-card.enlarged .stat-card-sub span { font-size: 1.05rem; }
+        .stat-card.enlarged .stat-card-honesty { display: block; padding: 16px 22px; margin-top: 22px; }
+        .stat-card.enlarged .stat-card-honesty p { font-size: 0.9rem; }
+        .stat-card.enlarged .stat-card-footnote { display: block; font-size: 0.8rem; margin-top: 14px; }
+        .stat-card.enlarged .stat-card-tag { font-size: 0.72rem; padding: 6px 13px; }
+
+        .card-lightbox-content { background: transparent; max-width: 1100px; width: 94vw; }
+        .stat-card.enlarged .stat-card-sub { flex-direction: row; flex-wrap: wrap; justify-content: center; gap: 20px 34px; }
+        .stat-card.enlarged .stat-card-sub span { text-align: center; }
+
+        .lightbox { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); backdrop-filter: blur(6px); z-index: 2000; align-items: center; justify-content: center; }
+        .lightbox.active { display: flex; }
+        .lightbox-close { position: absolute; top: 20px; right: 25px; font-size: 2.5rem; color: white; cursor: pointer; z-index: 2010; transition: color 0.3s; }
+        .lightbox-close:hover { color: var(--primary-orange); }
+        .lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); font-size: 2.5rem; color: white; cursor: pointer; background: rgba(255,255,255,0.1); width: 55px; height: 55px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: all 0.3s; z-index: 2015; }
+        .lightbox-nav:hover { background: var(--primary-orange); transform: translateY(-50%) scale(1.1); }
+        .lightbox-prev { left: 25px; }
+        .lightbox-next { right: 25px; }
+
+        @media (max-width: 768px) {
+            .case-hero h1 { font-size: 2.2rem; }
+            .two-column { grid-template-columns: 1fr; gap: 25px; }
+            .case-meta { flex-direction: column; gap: 15px; }
+            .project-nav { flex-direction: column; gap: 25px; }
+            .nav-next { text-align: left; }
+            .section { padding: 40px 5%; }
+            .deep-dive-box { flex-direction: column; align-items: flex-start; }
+            .stat-cards-grid { grid-template-columns: 1fr; }
+            .stat-card.enlarged { padding: 28px; width: 96vw; }
+            .stat-card.enlarged .stat-card-single-hero .val { font-size: 2.6rem; }
+            .stat-card.enlarged .ba-value { font-size: 1.6rem; }
+            .stat-card.enlarged .ba-row { flex-direction: column; }
+            .ba-change { min-width: auto; }
+            .lightbox-nav { width: 42px; height: 42px; font-size: 1.8rem; }
+            .lightbox-prev { left: 8px; }
+            .lightbox-next { right: 8px; }
+        }
+            @media (max-width: 600px) { table { display: block; overflow-x: auto; } th, td { padding: 10px 8px; font-size: 0.85rem; } }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="index.html" class="logo">UA</a>
+        <a href="index.html#work" class="back-link">← Back to Portfolio</a>
+    </nav>
+
+    <div class="case-hero">
+        <div class="breadcrumb"><a href="index.html">Home</a> / <a href="index.html#work">Work</a> / Elite IIT Coaching</div>
+        <h1>Full-Stack Digital Marketing for Elite IIT Coaching</h1>
+        <p style="color: var(--text-secondary); font-size: 1.1rem; max-width: 800px; margin-top: 15px;">Running digital marketing for a 4-branch coaching institute in Bengaluru since May 2026 — restructured paid campaigns, rebuilt organic and local search, and set up lead tracking across Meta Ads, Google Ads, SEO and Google Business Profile.</p>
+        <div class="case-meta">
+            <div class="meta-item"><span class="meta-label">Client</span><span class="meta-value">Elite IIT Coaching, Bengaluru</span></div>
+            <div class="meta-item"><span class="meta-label">Role</span><span class="meta-value">Digital Marketing Executive — SEO &amp; Paid Ads</span></div>
+            <div class="meta-item"><span class="meta-label">Period</span><span class="meta-value">May 2026 – Present</span></div>
+            <div class="meta-item"><span class="meta-label">Channels</span><span class="meta-value">Meta Ads · Google Ads · SEO · GBP · WordPress</span></div>
+        </div>
+    </div>
+
+    <section class="section">
+        <h2>The Situation</h2>
+        <p>Elite IIT runs 4 branches across Bengaluru — Yelahanka, Jayanagar, Koramangala and Malleshwaram — offering JEE, NEET and Class 3–12 tuition. They had been using freelancers and hired a full-time digital marketer for the first time.</p>
+        <div class="two-column">
+            <div>
+                <h3>Starting Point</h3>
+                <ul>
+                    <li>One generic Meta campaign with no product segmentation or lead qualification</li>
+                    <li>Facebook page restricted — 97% of ad delivery on Instagram only</li>
+                    <li>NEET page at rank ~24 with 2 organic visits a month</li>
+                    <li>Google Business Profiles missing Class 3–12 tuition across all 4 branches</li>
+                    <li>No lead tracking or reporting in place</li>
+                    <li>Website loading in ~7 seconds</li>
+                </ul>
+            </div>
+            <div>
+                <h3>What Was Expected</h3>
+                <ul>
+                    <li>More qualified leads reaching the counselling team</li>
+                    <li>Local search visibility for all 4 branches</li>
+                    <li>Proper tracking and reporting with real numbers</li>
+                    <li>A digital marketing function that runs independently</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--card-bg);">
+        <h2>Results — May to November 2026</h2>
+        <p>Pulled from Search Console, Google Ads, Meta Ads Manager, Google Business Profile and the lead tracking sheet. Each figure shows its date range.</p>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">65</div><div class="stat-label">Demo or Visit Bookings (Oct, blended ₹317 each)</div></div>
+            <div class="stat-box"><div class="stat-number">1,550</div><div class="stat-label">Meta Ads Enquiries at ₹59 (May–Oct)</div></div>
+            <div class="stat-box"><div class="stat-number">−65%</div><div class="stat-label">Google Cost per Conversion (₹626 → ₹221, Sep → Oct)</div></div>
+            <div class="stat-box"><div class="stat-number">₹1.74L</div><div class="stat-label">Google + Meta Ad Spend Managed (May–Nov)</div></div>
+            <div class="stat-box"><div class="stat-number">100+</div><div class="stat-label">Undercounted Leads Recovered (New Meta Dataset)</div></div>
+            <div class="stat-box"><div class="stat-number">7x</div><div class="stat-label">Organic Website-Form Leads (12 → 87/month, Jun–Aug)</div></div>
+            <div class="stat-box"><div class="stat-number">37.8%</div><div class="stat-label">Organic Impression Growth (Apr → Aug); 318 New Top-10 Queries</div></div>
+            <div class="stat-box"><div class="stat-number">77</div><div class="stat-label">Keywords in Google Maps Top 10 (36 in Top 3)</div></div>
+        </div>
+    </section>
+
+    <section class="section">
+        <h2>Meta Ads</h2>
+        <p>The previous setup had a single NEET campaign with no segmentation and no qualification layer. I restructured the account into separate campaigns per product, geo-targeted per branch, with a WhatsApp qualification filter screening leads before they reached the counselling team.</p>
+
+        <h3>What I Did</h3>
+        <ul>
+            <li>Restructured from 1 generic campaign into segmented campaigns per product (NEET, Class 6–12, Navodaya, Dropper)</li>
+            <li>Set up geo-targeting per branch — Yelahanka, Koramangala, Jayanagar, Malleshwaram</li>
+            <li>Built a WhatsApp qualification filter — screening questions before a lead reaches a counsellor</li>
+            <li>Changed age targeting from 28–45 to 18–45 to reach students directly alongside parents</li>
+            <li>Built audience segments: website visitors, interest-based (NEET, JEE, coaching), lookalikes</li>
+            <li>Launched the NEET Crash Course campaign the same day the re-exam was announced — in-house copy, 4 creatives, landing page live within the week, 104 leads</li>
+            <li>Set up a new Meta dataset (Pixel + Conversions API), replacing a pixel that wasn't working and had undercounted 100+ leads; Event Match Quality rose from 3 to 7</li>
+            <li>Launched landing-page lead-form campaigns alongside WhatsApp campaigns</li>
+        </ul>
+
+        <h3>Meta Performance (May 11 – Oct 31)</h3>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>WhatsApp Conversations</td><td>1,318</td></tr>
+            <tr><td>Leads</td><td>232</td></tr>
+            <tr><td>Total Enquiries</td><td>1,550 at ₹59 each</td></tr>
+        </table>
+        <h3>Shift to Lead Forms (October → November)</h3>
+        <p>In November I moved budget from WhatsApp conversations to lead forms built for booking quality.</p>
+        <table>
+            <tr><th>Metric</th><th>October</th><th>November</th><th>Change</th></tr>
+            <tr><td>Cost per lead</td><td>₹164</td><td>₹116</td><td>−29%</td></tr>
+        </table>
+        <p style="font-size: 0.85rem; font-style: italic;">Before I joined, Meta results mixed calls, conversations and leads, so I don't show a before/after comparison here.</p>
+    </section>
+
+    <section class="section" style="background: var(--card-bg);">
+        <h2>Google Ads</h2>
+        <p>Google Search campaigns focused on high-intent programs such as Navodaya, Sainik School and RMS, with calls and website-form submissions tracked as conversions. I fixed broken Google Ads conversion tracking and added landing-page call-button conversions through Google Tag Manager.</p>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>Total Spend (May–Oct)</td><td>₹47K+</td></tr>
+            <tr><td>Leads (calls + forms)</td><td>161 (Jul–Oct)</td></tr>
+        </table>
+        <h3>Account Rebuild: Course-Level Target CPA Campaigns</h3>
+        <p>In October I rebuilt the account into one campaign per course with Target CPA bidding, cleaned up search terms with shared negative keyword lists, and set conversion counting to one per click so bidding chased real leads.</p>
+        <table>
+            <tr><th>Metric</th><th>September</th><th>October</th><th>Change</th></tr>
+            <tr><td>Conversions</td><td>14</td><td>48</td><td>3.4x</td></tr>
+            <tr><td>Cost per conversion</td><td>₹626</td><td>₹221 (₹10,611 spend)</td><td>−65%</td></tr>
+            <tr><td>Click-through rate</td><td>3.7%</td><td>11.7% by November</td><td>+8 pts</td></tr>
+        </table>
+    </section>
+
+    <section class="section">
+        <h2>SEO — From Invisible to Compounding Growth</h2>
+        <p>The NEET page was getting 2 organic visits a month at rank ~24 in May. Rebuilding it was the start of a broader SEO effort across 35+ course pages.</p>
+
+        <h3>What Was Built</h3>
+        <ul>
+            <li><strong>35+ course pages</strong> created and optimised — Navodaya, Sainik, RMS, IBPS, CET, NEET and more, with multiple lead forms per page</li>
+            <li><strong>NEET page:</strong> grew from 2,200 to 4,800 words, hub-and-spoke structure, FAQ schema, internal linking</li>
+            <li><strong>Site speed:</strong> traced high impressions with almost no clicks to a ~7-second load time</li>
+            <li><strong>Schema markup:</strong> Course schema across course pages</li>
+            <li><strong>Technical audits:</strong> Screaming Frog crawls; corrected meta tags on 42 of 43 flagged pages</li>
+            <li><strong>Authority:</strong> audited the existing citation profile and started education-niche guest-post outreach</li>
+        </ul>
+
+        <h3>Search Console — April vs August 2026</h3>
+        <table>
+            <tr><th>Metric</th><th>April</th><th>August</th><th>Change</th></tr>
+            <tr><td>Impressions</td><td>54.3K</td><td>74.8K</td><td>37.8% growth</td></tr>
+            <tr><td>Google organic website-form leads</td><td>12 (June)</td><td>87</td><td>7x</td></tr>
+        </table>
+
+        <div class="callout-box">
+            <p><strong style="color: var(--primary-orange);">Query-level growth:</strong> 318 new queries appeared in Google's top 10 between April and August, and 274 of 499 queries tracked in both months improved in position (222 dropped). In August, Elite IIT pages also had 10,986 impressions in Google's AI Overviews.</p>
+        </div>
+
+        <h3>Site Architecture</h3>
+        <p>The site had generic location pages ("Coaching in Yelahanka") and generic course pages ("NEET Coaching in Bangalore") but was missing the intersection of the two — course × location pages. Building these is the next step for School Tuition, Navodaya/Sainik/RMS and CLAT.</p>
+    </section>
+
+    <section class="section" style="background: var(--card-bg);">
+        <h2>Google Maps &amp; Business Profile</h2>
+        <p>Optimised Google Business Profile services for all 4 branches and tracked Google Maps rankings for 100+ course-and-location keywords.</p>
+        <div class="stats-grid">
+            <div class="stat-box"><div class="stat-number">36</div><div class="stat-label">Keywords in Maps Top 3 (Sep 3)</div></div>
+            <div class="stat-box"><div class="stat-number">77</div><div class="stat-label">Keywords in Maps Top 10 (Sep 3)</div></div>
+            <div class="stat-box"><div class="stat-number">34</div><div class="stat-label">Keywords Improved (Jun 7 → Sep 3)</div></div>
+            <div class="stat-box"><div class="stat-number">1,092</div><div class="stat-label">Calls from Business Profiles (May–Sep)</div></div>
+        </div>
+        <table>
+            <tr><th>Keyword (Google Maps)</th><th>Jun 7</th><th>Sep 3</th></tr>
+            <tr><td>12th commerce coaching classes in Jayanagar</td><td>#40</td><td>#10</td></tr>
+            <tr><td>12th commerce coaching classes in Malleshwaram</td><td>#9</td><td>#2</td></tr>
+            <tr><td>12th commerce coaching classes in Koramangala</td><td>#12</td><td>#5</td></tr>
+            <tr><td>SSC coaching in Yelahanka</td><td>#6</td><td>#1</td></tr>
+            <tr><td>IIT coaching in Jayanagar</td><td>#4</td><td>#1</td></tr>
+        </table>
+        <p>Business Profiles also recorded 4,172 direction requests and 653 website clicks across the 4 branches (May–Sep). Review velocity — how often new reviews come in — proved a stronger ranking driver than star rating alone: Malleshwaram outranks higher-rated competitors by generating roughly 2 new reviews a day.</p>
+    </section>
+
+    <section class="section">
+        <h2>Leads — From Enquiry to Visit</h2>
+        <p>Cost per lead is useful, but what matters is whether leads turn into visits and admissions. I built a lead tracking sheet and follow each lead's status through the sales team's updates.</p>
+        <table>
+            <tr><th>Metric</th><th>Value</th></tr>
+            <tr><td>October leads (Google, Meta, organic, calls)</td><td>209</td></tr>
+            <tr><td>Booked a demo or branch visit (October)</td><td>65 (31%)</td></tr>
+            <tr><td>Blended ad spend per booking (October)</td><td>₹317 (₹20,617 total; includes organic leads)</td></tr>
+            <tr><td>Booked from Google + organic leads (August)</td><td>43 of 125</td></tr>
+        </table>
+    </section>
+
+    <section class="section" style="background: var(--card-bg);">
+        <h2>Infrastructure Built</h2>
+        <p>None of the following were requested. Built because they didn't exist.</p>
+        <ul>
+            <li><strong>Lead tracking sheet</strong> — full pipeline visibility for the team; it caught pop-up form leads landing in a spam folder, which were then recovered</li>
+            <li><strong>18-month historical campaign analysis</strong> — a clear baseline for future comparisons</li>
+            <li><strong>WhatsApp qualification filter</strong> — screens leads before the counselling team</li>
+            <li><strong>Monthly execution calendar</strong> — shared with management for visibility</li>
+            <li><strong>Geo-targeting circles</strong> — Yelahanka and Koramangala built in Google Maps</li>
+            <li><strong>EOD reporting system</strong> — daily report sent every evening</li>
+        </ul>
+    </section>
+
+    <section class="section">
+        <div class="learnings-box">
+            <h3>Key Learnings</h3>
+            <ul>
+                <li><strong>Audit before you optimise</strong> — the right comparison changes the whole picture</li>
+                <li><strong>Qualification matters more than volume</strong> — screening leads is worth more than adding more</li>
+                <li><strong>Tracking is the foundation</strong> — a new Meta dataset recovered 100+ leads the old setup wasn't counting</li>
+                <li><strong>Local SEO compounds</strong> — consistent Business Profile work put 77 keywords in the Maps top 10</li>
+                <li><strong>CPL means nothing without outcomes</strong> — track leads through to visits and admissions</li>
+                <li><strong>Review velocity beats star rating</strong> — a finding from direct competitive GBP analysis</li>
+                <li><strong>Say what you can't verify</strong> — where earlier data mixed metric types, I don't show a before/after</li>
+            </ul>
+        </div>
+    </section>
+
+    <section class="section" style="background: var(--card-bg);">
+        <h2>Deeper Dive</h2>
+        <p style="max-width: 700px;">One area of this work has its own case study.</p>
+        <div class="deep-dive-box">
+            <div>
+                <h4>Cited by Google's AI Overviews</h4>
+                <p>10,986 AI Overview impressions in August, 37.8% more search impressions, and every branded search verified at #1.</p>
+            </div>
+            <a href="ai-search-impact.html" class="deep-dive-link">View Case Study →</a>
+        </div>
+    </section>
+
+    <div class="gallery-section">
+        <h2 style="margin-bottom: 15px;">Project Assets</h2>
+        <p style="color: var(--text-secondary); margin-bottom: 0;">Numbers from Meta Ads Manager, Google Ads, Search Console, Google Business Profile and the lead tracking sheet. Click any card — use the arrows to move through all six.</p>
+
+        <div class="stat-cards-grid" id="cardsGrid">
+
+            <!-- 1. META ADS -->
+            <div class="stat-card" style="--accent:#3B82F6" onclick="openCard(0)">
+                <div class="stat-card-header"><span class="stat-card-icon">📱</span><span class="stat-card-title">Meta Ads Performance</span></div>
+                <div class="stat-card-single-hero">
+                    <div class="val">1,550</div>
+                    <div class="lbl">enquiries at ₹59 each, May – Oct</div>
+                </div>
+                <div class="stat-card-sub">
+                    <span><b>−29%</b> cost per lead after the move to lead forms (Oct → Nov)</span>
+                    <span><b>1,318</b> WhatsApp conversations + <b>232</b> leads</span>
+                    <span><b>100+</b> undercounted leads recovered with a new dataset (Pixel + CAPI)</span>
+                </div>
+                <div class="stat-card-honesty">
+                    <p><strong>Being upfront:</strong> before I joined, Meta results mixed phone calls, conversations and leads inconsistently, so I don't show a before/after comparison here — only what ran during my tenure.</p>
+                </div>
+                <div class="stat-card-footnote">Source: Meta Ads Manager exports.</div>
+            </div>
+
+            <!-- 2. GOOGLE ADS -->
+            <div class="stat-card" style="--accent:#22C55E" onclick="openCard(1)">
+                <div class="stat-card-header"><span class="stat-card-icon">🎯</span><span class="stat-card-title">Google Ads</span></div>
+                <div class="stat-card-single-hero">
+                    <div class="val">−65%</div>
+                    <div class="lbl">cost per conversion after the October rebuild</div>
+                </div>
+                <div class="stat-card-sub">
+                    <span><b>₹626 → ₹221</b> per conversion, Sep → Oct; <b>161</b> leads Jul–Oct</span>
+                    <span>Call-button conversions tracked via Google Tag Manager</span>
+                    <span><b>₹47K+</b> spend, May–Oct</span>
+                    <span>Search campaigns for Navodaya, Sainik, RMS and more</span>
+                </div>
+                <div class="stat-card-footnote">Source: Google Ads exports and the lead tracking sheet.</div>
+            </div>
+
+            <!-- 3. ORGANIC/SEO -->
+            <div class="stat-card" style="--accent:#14B8A6" onclick="openCard(2)">
+                <div class="stat-card-header"><span class="stat-card-icon">🔍</span><span class="stat-card-title">Organic Search</span></div>
+                <div class="ba-row">
+                    <div class="ba-panel before">
+                        <div class="ba-label">April</div>
+                        <div class="ba-value">54.3K</div>
+                        <div class="ba-sub">impressions</div>
+                    </div>
+                    <div class="ba-change">37.8%<small>growth</small></div>
+                    <div class="ba-panel">
+                        <div class="ba-label">August</div>
+                        <div class="ba-value">74.8K</div>
+                        <div class="ba-sub">impressions</div>
+                    </div>
+                </div>
+                <div class="stat-card-sub">
+                    <span><b>12 → 87</b> organic website-form leads a month (Jun–Aug)</span>
+                    <span><b>318</b> new queries in Google's top 10</span>
+                    <span><b>10,986</b> AI Overview impressions (Aug)</span>
+                </div>
+                <div class="stat-card-footnote">Source: Search Console (Performance and AI performance reports) and the lead tracking sheet.</div>
+            </div>
+
+            <!-- 4. GBP -->
+            <div class="stat-card" style="--accent:#A78BFA" onclick="openCard(3)">
+                <div class="stat-card-header"><span class="stat-card-icon">📍</span><span class="stat-card-title">Google Maps &amp; Business Profile</span></div>
+                <div class="stat-card-single-hero">
+                    <div class="val">77</div>
+                    <div class="lbl">keywords in the Google Maps top 10 (36 in the top 3), Sep 3</div>
+                </div>
+                <div class="stat-card-sub">
+                    <span><b>1,092</b> calls (May–Sep)</span>
+                    <span><b>4,172</b> direction requests</span>
+                    <span><b>653</b> website clicks</span>
+                </div>
+                <div class="stat-card-honesty">
+                    <p><strong>Being upfront:</strong> Business Profile insights weren't tracked before I joined, so the calls and directions are current performance, not a growth claim. The ranking improvement (34 keywords, Jun 7 → Sep 3) is tracked separately.</p>
+                </div>
+                <div class="stat-card-footnote">Source: GBP Insights for all 4 branches; Google Maps rank scans.</div>
+            </div>
+
+            <!-- 5. LEADS TRACKING -->
+            <div class="stat-card" style="--accent:#EC4899" onclick="openCard(4)">
+                <div class="stat-card-header"><span class="stat-card-icon">📊</span><span class="stat-card-title">Leads Tracking System</span></div>
+                <div class="stat-card-single-hero">
+                    <div class="val">65</div>
+                    <div class="lbl">demo or branch-visit bookings in October (31% of leads)</div>
+                </div>
+                <div class="stat-card-sub">
+                    <span><b>209</b> leads tracked in October</span>
+                    <span><b>43</b> bookings in August from Google + organic alone</span>
+                    <span>Caught pop-up form leads landing in spam — recovered</span>
+                </div>
+                <div class="stat-card-footnote">System built from scratch — no tracking existed before.</div>
+            </div>
+
+            <!-- 6. NEET AUDIT — single card, pending -->
+            <div class="stat-card" style="--accent:#F59E0B" onclick="openCard(5)">
+                <span class="stat-card-tag">Pending Approval</span>
+                <div class="stat-card-header"><span class="stat-card-icon">🧭</span><span class="stat-card-title">NEET Competitor SEO Audit</span></div>
+                <div class="stat-card-single-hero">
+                    <div class="val">DR 7</div>
+                    <div class="lbl">competitive with 4 of 7 real rivals</div>
+                </div>
+                <div class="stat-card-sub">
+                    <span>Assumed: needed more backlinks to rank</span>
+                    <span>Found: reviews matter more — a same-DR rival ranks purely on 2,300 reviews</span>
+                    <span>Recommended — awaiting sign-off, not yet executed</span>
+                </div>
+                <div class="stat-card-footnote">9-institute audit, Sept 2026. Diagnostic deliverable only.</div>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="project-nav">
+        <a href="performance-marketing.html" class="nav-project nav-prev">
+            <div class="nav-label">← Paid Ads Detail</div>
+            <div class="nav-title">Paid Ads: Google &amp; Meta</div>
+        </a>
+        <a href="ai-search-impact.html" class="nav-project nav-next">
+            <div class="nav-label">Next Project →</div>
+            <div class="nav-title">Cited by Google's AI Overviews</div>
+        </a>
+    </div>
+
+    <footer>
+        <p>© 2026 Umair Abdullah · <a href="index.html" style="color: var(--primary-orange); text-decoration: none;">Back to Portfolio</a></p>
+    </footer>
+
+    <div class="lightbox" id="cardLightbox" onclick="closeCardLightbox()">
+        <div class="lightbox-close" onclick="closeCardLightbox()">×</div>
+        <div class="lightbox-nav lightbox-prev" onclick="event.stopPropagation(); changeCard(-1)">&#8249;</div>
+        <div class="lightbox-content card-lightbox-content" id="lightboxCardContent" onclick="event.stopPropagation()"></div>
+        <div class="lightbox-nav lightbox-next" onclick="event.stopPropagation(); changeCard(1)">&#8250;</div>
+    </div>
+
+    <script>
+        let currentCardIndex = 0;
+        function getCards() { return document.querySelectorAll('#cardsGrid .stat-card'); }
+        function renderCard(index) {
+            const cards = getCards();
+            const clone = cards[index].cloneNode(true);
+            clone.classList.add('enlarged');
+            clone.removeAttribute('onclick');
+            const container = document.getElementById('lightboxCardContent');
+            container.innerHTML = '';
+            container.appendChild(clone);
+        }
+        function openCard(index) {
+            currentCardIndex = index;
+            renderCard(currentCardIndex);
+            document.getElementById('cardLightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+        function changeCard(dir) {
+            const cards = getCards();
+            currentCardIndex = (currentCardIndex + dir + cards.length) % cards.length;
+            renderCard(currentCardIndex);
+        }
+        function closeCardLightbox() {
+            document.getElementById('cardLightbox').classList.remove('active');
+            document.body.style.overflow = 'auto';
+        }
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('cardLightbox').classList.contains('active')) {
+                if (e.key === 'Escape') closeCardLightbox();
+                if (e.key === 'ArrowLeft') changeCard(-1);
+                if (e.key === 'ArrowRight') changeCard(1);
+            }
+        });
+    </script>
+</body>
+</html>
